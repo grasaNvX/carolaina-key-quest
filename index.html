@@ -1,106 +1,79 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Fata de Moraras | Carolaina Key Quest</title>
-
-    <link rel="stylesheet" href="style.css" />
-  </head>
-
-  <body class="home-page">
-    <main class="home-container">
-      <section class="comic-header">
-        <img class="comic-cover" src="images/cover.webp" alt="Fata de Moraras: Carolaina Key Quest" />
-
-        <div class="comic-information">
-          <h1>FATA DE MORARAS: CAROLAINA KEY QUEST</h1>
-
-          <p>
-            Lupte handicapate si plot mai handicapat facut de grasa si grasu
-          </p>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FATA DE MORARAS | Carolaina Key Quest</title>
+  <meta name="description" content="Citește manga Fata de Moraras în română. O cheie ascunsă în Craiova, șapte zile și cinci băieți care ar face bine să se grăbească.">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FATA DE MORARAS • Carolaina Key Quest">
+  <meta property="og:description" content="Șapte zile, o singură cheie și toată Craiova de răscolit. Citește seria în română.">
+  <meta property="og:image" content="https://grasanvx.github.io/carolaina-key-quest/assets/preview.jpg">
+  <meta property="og:image:alt" content="Matei, Carolaina și Alex pe coperta seriei">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/eye.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="chapters.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="home.js"></script>
+</head>
+<body id="acasa">
+  <a class="skip" href="#capitole">Sari la capitole</a>
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="#acasa" aria-label="Fata de Moraras – Acasă"><img src="assets/eye.svg" width="48" height="41" alt=""><b>FDM</b></a>
+      <nav id="links" aria-label="Principal">
+        <a href="#acasa" aria-current="location">Acasă</a>
+        <a href="#capitole">Capitole</a>
+        <a href="#personaje">Personaje</a>
+      </nav>
+      <div class="actions">
+        <button class="settings" data-settings aria-label="Setări de citire" aria-haspopup="dialog"><i data-icon="settings"></i><span>Setări de citire</span></button>
+        <button class="square menu" aria-controls="links" aria-expanded="false" aria-label="Meniu"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="hero wrap">
+      <img class="art" alt="Matei, Carolaina și Alex" src="assets/hero.webp" srcset="assets/hero-small.webp 960w, assets/hero.webp 1980w" sizes="(max-width: 700px) 112vw, 68vw" width="1980" height="1224" fetchpriority="high">
+      <div class="copy">
+        <div class="series"><span>În desfășurare</span><span id="count"></span></div>
+        <h1><img src="assets/title.webp" width="1860" height="875" alt="FATA DE MORARAS"><span>Carolaina Key Quest</span></h1>
+        <div class="genres"><span>Acțiune</span><span>Comedie</span><span>SF</span></div>
+        <p>Carolaina a ascuns Cheia Destinului în Craiova. Cinci băieți au șapte zile s-o găsească. Unul are teleportor. Alții au o Skoda Fabia.</p>
+        <div class="ctas" id="start"></div>
+      </div>
+    </div>
+    <noscript>Activează JavaScript pentru a folosi catalogul și a citi manga.</noscript>
+    <section class="wrap spotlight" id="recent" aria-label="Ultimul capitol"></section>
+    <section class="wrap section" id="capitole">
+      <div class="heading">
+        <h2>Capitole</h2>
+        <div class="tools">
+          <button id="order"><i data-icon="sort"></i><span></span></button>
+          <div class="switch" role="group" aria-label="Afișarea capitolelor">
+            <button class="square" data-view="grid" aria-label="Grilă" title="Grilă"><i data-icon="grid"></i></button>
+            <button class="square" data-view="list" aria-label="Listă" title="Listă"><i data-icon="list"></i></button>
+          </div>
         </div>
-      </section>
-
-      <section class="chapter-section">
-        <h2>Chapters</h2>
-
-        <div class="chapter-list">
-          <a class="chapter-card" href="chapters/chapter-1.html">
-            <div class="chapter-thumbnail">
-              <img src="images/chapter-1-thumbnail.webp" alt="Chapter 1 thumbnail" />
-            </div>
-
-            <div>
-              <span>Chapter 1</span>
-              <h3>Before Chaos</h3>
-              <p>Released: 02/07/2026</p>
-            </div>
-          </a>
-
-          <a class="chapter-card" href="chapters/chapter-2.html">
-            <div class="chapter-thumbnail">
-              <img src="images/chapter-2-thumbnail.webp" alt="Chapter 2 thumbnail" />
-            </div>
-
-            <div>
-              <span>Chapter 2</span>
-              <h3>Destination-City Center</h3>
-              <p>Released: 09/07/2026</p>
-            </div>
-          </a>
-
-          <a class="chapter-card" href="chapters/chapter-3.html">
-            <div class="chapter-thumbnail">
-              <img src="images/chapter-3/pg001.webp" alt="" style="object-position: center 34%" />
-            </div>
-
-            <div>
-              <span>Chapter 3</span>
-              <h3>The Return of Cozonas</h3>
-              <p>Released: 19/12/2026</p>
-            </div>
-          </a>
-
-          <a class="chapter-card" href="chapters/chapter-4.html">
-            <div class="chapter-thumbnail">
-              <img src="images/chapter-4/pg001.webp" loading="lazy" decoding="async" alt="" style="object-position: center 34%" />
-            </div>
-
-            <div>
-              <span>Chapter 4</span>
-              <h3>Seven Days to Cîrcea</h3>
-              <p>Released: 21/12/2026</p>
-            </div>
-          </a>
-
-          <a class="chapter-card" href="chapters/chapter-5.html">
-            <div class="chapter-thumbnail">
-              <img src="images/chapter-5/pg001.webp" loading="lazy" decoding="async" alt="" style="object-position: center 2%" />
-            </div>
-
-            <div>
-              <span>Chapter 5</span>
-              <h3>No Audience</h3>
-              <p>Released: 29/12/2026</p>
-            </div>
-          </a>
-
-          <a class="chapter-card" href="chapters/chapter-6.html">
-            <div class="chapter-thumbnail">
-              <img src="images/chapter-6/pg001.webp" loading="lazy" decoding="async" alt="" style="object-position: center 34%" />
-            </div>
-
-            <div>
-              <span>Chapter 6</span>
-              <h3>The Hidden Signal</h3>
-              <p>Released: 30/12/2026</p>
-            </div>
-          </a>
-        </div>
-      </section>
-    </main>
-  </body>
+      </div>
+      <div id="catalog"></div>
+      <nav id="paging" aria-label="Pagini catalog"></nav>
+    </section>
+    <section class="wrap section" id="personaje">
+      <h2>Personaje</h2>
+      <div id="cast"></div>
+      <dialog id="profile" aria-labelledby="name"></dialog>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#acasa" aria-label="Fata de Moraras – Acasă"><img src="assets/eye.svg" width="48" height="41" alt=""><b>FDM</b></a>
+      <p>De Grasa și Grasu. Va urma… dacă pornește Skoda.</p>
+      <nav aria-label="Subsol"><a href="#acasa">Acasă</a><a href="#capitole">Capitole</a><a href="#personaje">Personaje</a></nav>
+    </div>
+  </footer>
+</body>
 </html>

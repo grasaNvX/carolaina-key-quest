@@ -1,121 +1,40 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Chapter 2</title>
-
-    <link rel="stylesheet" href="../style.css" />
-  </head>
-
-  <body class="reader-page">
-    <header class="reader-header">
-      <a href="../index.html">← Chapters</a>
-
-      <div>
-        <strong>Chapter 2</strong>
-        <span>Destination-City Center</span>
-      </div>
-
-      <a href="chapter-3.html">Next →</a>
-    </header>
-
-    <main class="comic-reader">
-      <img
-        src="../images/chapter-2/pg001.webp"
-        alt="Chapter 2, page 1"
-        loading="eager"
-      />
-
-      <img
-        src="../images/chapter-2/pg002.webp"
-        alt="Chapter 2, page 2"
-        loading="lazy"
-      />
-
-      <img
-        src="../images/chapter-2/pg003.webp"
-        alt="Chapter 2, page 3"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg004.webp"
-        alt="Chapter 2, page 4"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg005.webp"
-        alt="Chapter 2, page 5"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg006.webp"
-        alt="Chapter 2, page 6"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg007.webp"
-        alt="Chapter 2, page 7"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg008.webp"
-        alt="Chapter 2, page 8"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg009.webp"
-        alt="Chapter 2, page 9"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg010.webp"
-        alt="Chapter 2, page 10"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg011.webp"
-        alt="Chapter 2, page 11"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg012.webp"
-        alt="Chapter 2, page 12"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg013.webp"
-        alt="Chapter 2, page 13"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg014.webp"
-        alt="Chapter 2, page 14"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg015.webp"
-        alt="Chapter 2, page 15"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg016.webp"
-        alt="Chapter 2, page 16"
-        loading="lazy"
-      />
-      <img
-        src="../images/chapter-2/pg017.webp"
-        alt="Chapter 2, page 17"
-        loading="lazy"
-      />
-    </main>
-
-    <nav class="chapter-navigation">
-      <a href="chapter-1.html">← Previous</a>
-      <a href="../index.html">Chapter list</a>
-      <a href="chapter-3.html">Next chapter →</a>
-    </nav>
-  </body>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <title>Capitolul 2 – Destination-City Center | Fata de Moraras</title>
+  <meta name="description" content="Matei caută o scurtătură din Timișoara până în Craiova. Alex are de trecut de mobilă.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:title" content="Capitolul 2 – Destination-City Center | Fata de Moraras">
+  <meta property="og:description" content="Matei caută o scurtătură din Timișoara până în Craiova. Alex are de trecut de mobilă.">
+  <meta property="og:image" content="https://grasanvx.github.io/carolaina-key-quest/assets/preview-2.jpg">
+  <meta property="og:image:alt" content="Capitolul 2 – Destination-City Center | Fata de Moraras">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/eye.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../reader.css">
+  <script defer src="../chapters.js"></script>
+  <script defer src="../common.js"></script>
+  <script defer src="../reader.js"></script>
+</head>
+<body class="reader" id="top" data-legacy="2">
+  <header id="reader-head">
+    <a class="back" href="../index.html#capitole" aria-label="Înapoi la capitole"><i data-icon="left"></i><span>Capitole</span></a>
+    <div id="chapter-picker"></div>
+    <div class="actions">
+      <button class="square" id="full" aria-label="Ecran complet" title="Ecran complet (F)" hidden><i data-icon="full"></i></button>
+      <button class="square" data-settings aria-label="Setări de citire" title="Setări de citire" aria-haspopup="dialog"><i data-icon="settings"></i></button>
+    </div>
+  </header>
+  <main>
+    <noscript>Activează JavaScript pentru a citi acest capitol.</noscript>
+    <div id="pages"></div>
+    <section id="finish"></section>
+  </main>
+  <nav id="controls" aria-label="Navigare în capitol"></nav>
+  <div id="meter" aria-hidden="true"></div>
+</body>
 </html>

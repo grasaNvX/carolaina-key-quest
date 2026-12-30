@@ -1,136 +1,40 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Chapter 5 | No Audience</title>
-
-    <link rel="stylesheet" href="../style.css" />
-  </head>
-
-  <body class="reader-page" id="top">
-    <header class="reader-header">
-      <a href="../index.html">← Chapters</a>
-
-      <div>
-        <strong>Chapter 5</strong>
-        <span>No Audience</span>
-      </div>
-
-      <a href="chapter-6.html">Next &rarr;</a>
-    </header>
-
-    <main class="comic-reader">
-      <img
-        src="../images/chapter-5/pg001.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 1"
-        loading="eager" fetchpriority="high"
-      />
-      <img
-        src="../images/chapter-5/pg002.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 2"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg003.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 3"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg004.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 4"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg005.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 5"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg006.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 6"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg007.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 7"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg008.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 8"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg009.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 9"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg010.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 10"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg011.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 11"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg012.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 12"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg013.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 13"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg014.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 14"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg015.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 15"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg016.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 16"
-        loading="lazy" decoding="async"
-      />
-      <img
-        src="../images/chapter-5/pg017.webp"
-        width="1024" height="1536"
-        alt="Chapter 5, page 17"
-        loading="lazy" decoding="async"
-      />
-    </main>
-
-    <nav class="chapter-navigation">
-      <a href="chapter-4.html">← Previous</a>
-      <a href="../index.html">Chapter list</a>
-      <a href="chapter-6.html">Next chapter &rarr;</a>
-    </nav>
-  </body>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <title>Capitolul 5 – No Audience | Fata de Moraras</title>
+  <meta name="description" content="Un caiet, o rachetă desenată și o promisiune din clasa a IV-a.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:title" content="Capitolul 5 – No Audience | Fata de Moraras">
+  <meta property="og:description" content="Un caiet, o rachetă desenată și o promisiune din clasa a IV-a.">
+  <meta property="og:image" content="https://grasanvx.github.io/carolaina-key-quest/assets/preview-5.jpg">
+  <meta property="og:image:alt" content="Capitolul 5 – No Audience | Fata de Moraras">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/eye.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../reader.css">
+  <script defer src="../chapters.js"></script>
+  <script defer src="../common.js"></script>
+  <script defer src="../reader.js"></script>
+</head>
+<body class="reader" id="top" data-legacy="5">
+  <header id="reader-head">
+    <a class="back" href="../index.html#capitole" aria-label="Înapoi la capitole"><i data-icon="left"></i><span>Capitole</span></a>
+    <div id="chapter-picker"></div>
+    <div class="actions">
+      <button class="square" id="full" aria-label="Ecran complet" title="Ecran complet (F)" hidden><i data-icon="full"></i></button>
+      <button class="square" data-settings aria-label="Setări de citire" title="Setări de citire" aria-haspopup="dialog"><i data-icon="settings"></i></button>
+    </div>
+  </header>
+  <main>
+    <noscript>Activează JavaScript pentru a citi acest capitol.</noscript>
+    <div id="pages"></div>
+    <section id="finish"></section>
+  </main>
+  <nav id="controls" aria-label="Navigare în capitol"></nav>
+  <div id="meter" aria-hidden="true"></div>
+</body>
 </html>
