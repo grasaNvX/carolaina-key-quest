@@ -11,7 +11,6 @@ function mountComments(root,chapter) {
       <textarea name="message" rows="3" placeholder="Ce părere ai despre capitol?" aria-label="Mesaj" maxlength="1000" required></textarea>
       <div class="row"><label><input type="checkbox" name="spoiler"> Conține spoilere</label><button class="btn primary">Publică</button></div>
     </form>
-    <p>Comentariile sunt publice. Pseudonimul nu este verificat. Acest browser păstrează numele și cheia pentru ștergerea mesajelor tale.</p>
     <div class="discussion-status" role="status"></div><div class="threads"></div>`;
   root.append(panel);
   const find=s=>panel.querySelector(s);
