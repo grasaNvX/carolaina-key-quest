@@ -76,6 +76,10 @@ export async function onRequest({request,env}) {
     if(action==='report') await stmt('INSERT OR IGNORE INTO reports VALUES(?,?)',id,actor).run();
     else if(data.liked) await stmt('INSERT OR IGNORE INTO likes VALUES(?,?)',id,actor).run();
     else await stmt('DELETE FROM likes WHERE comment=? AND actor=?',id,actor).run();
+    if(action==='like'){
+      const {votes}=await stmt('SELECT count(*) AS votes FROM likes WHERE comment=?',id).first();
+      return json({ok:true,votes});
+    }
     return json({ok:true});
   } catch { return fail('Comentariile sunt momentan indisponibile.',503); }
 }

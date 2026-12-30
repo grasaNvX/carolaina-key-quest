@@ -17,7 +17,7 @@
 #discussion article p{margin:10px 0 0;font-size:16px;color:#eee;white-space:pre-wrap}
 #discussion button:not(.btn){color:#c7c7cf;font-size:13px;font-weight:600;min-height:42px;display:inline-flex;align-items:center;gap:4px}
 #discussion button:is(:hover,[aria-pressed=true]):not(.btn),#discussion .cancel-reply{color:#ff627a}
-#discussion .heart{width:44px;justify-content:center;margin-left:-11px}
+#discussion .heart{min-width:44px;justify-content:flex-start;gap:6px;font-size:14px;font-variant-numeric:tabular-nums}
 #discussion .heart svg{width:22px;height:22px}
 #discussion .heart[aria-pressed=true] svg{color:#ff304f;fill:currentColor}
 .answers{padding-left:clamp(10px,4vw,28px);border-left:2px solid #38383d}

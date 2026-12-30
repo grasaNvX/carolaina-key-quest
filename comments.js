@@ -63,8 +63,8 @@ function mountComments(root,chapter) {
     note.textContent='Se verifică…';
     try{
       if(data.action!=='delete')data.challenge=await challenge(holder);
-      await api(data);
-      note.remove();await success();
+      const result=await api(data);
+      note.remove();await success(result);
     }catch(e){note.textContent=error(e);setTimeout(()=>note.remove(),9000)}
     finally{
       if(widget!==undefined){turnstile.remove(widget);widget=undefined}
@@ -84,13 +84,19 @@ function mountComments(root,chapter) {
       const reveal=button('Arată spoilerul',()=>{p.hidden=!p.hidden;reveal.textContent=p.hidden?'Arată spoilerul':'Ascunde spoilerul'},article);
       p.before(reveal);
     }
-    const like=button('',()=>send({action:'like',id:c.id,liked:!c.liked},article,()=>{
-      c.votes+=c.liked?-1:1;c.liked=!c.liked;update();
+    const like=button('',()=>send({action:'like',id:c.id,liked:!c.liked},article,result=>{
+      c.votes=result.votes ?? Math.max(0,c.votes+(c.liked?-1:1));c.liked=!c.liked;update();
     }),actions);
     like.className='heart';
     like.setAttribute('aria-label','Apreciez comentariul');
     like.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21C9 18 2 13.5 2 8a5.5 5.5 0 0 1 10-3.1A5.5 5.5 0 0 1 22 8c0 5.5-7 10-10 13Z"/></svg>';
-    function update(){like.setAttribute('aria-pressed',!!c.liked)}
+    const count=document.createElement('span');
+    like.append(count);
+    function update(){
+      count.textContent=c.votes ?? 0;
+      like.setAttribute('aria-label','Apreciez comentariul. Aprecieri: '+count.textContent);
+      like.setAttribute('aria-pressed',!!c.liked);
+    }
     update();
     if(!parent)button('Răspunde',()=>{
       cancel();reply=c.id;
