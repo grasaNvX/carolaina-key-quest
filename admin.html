@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Moderare · Fata de Moraras</title>
+<link rel="icon" href="/assets/eye.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+<script defer src="/chapters.js"></script><script defer src="/admin.js"></script>
+</head>
+<body>
+<main>
+<header><a href="/" class="brand"><img src="/assets/eye.svg" alt="" width="44"><b>FDM</b></a><button id="logout" hidden>Deconectare</button></header>
+<h1>Moderare <em>/</em> Comentarii</h1>
+<p id="status" role="status">Verific accesul…</p>
+<section id="login" hidden>
+<h2>Acces privat</h2>
+<p>Autorizează acest browser pentru 7 zile prin contul tău Cloudflare.</p>
+<button id="start" class="primary">Pregătește conectarea</button>
+<div id="steps" hidden>
+<ol>
+<li>Copiază comanda generată pentru acest browser. Folosește doar comanda de pe această pagină, niciodată una primită de la altcineva.</li>
+<li>Deschide <a href="https://dash.cloudflare.com/d127e8f09d198e28986eb61719e29150/workers/d1/databases/ff7ab808-1527-4ef1-9e6b-675b64f0b0c4" target="_blank" rel="noopener noreferrer">fdm-comments în Cloudflare ↗</a>. În <strong>Console</strong>, lipește comanda și execut-o o singură dată.</li>
+<li>Revino aici și apasă „Verifică accesul”.</li>
+</ol>
+<textarea id="sql" readonly rows="5" aria-label="Comanda de autorizare"></textarea>
+<button id="copy">Copiază comanda</button> <button id="verify" class="primary">Verifică accesul</button>
+</div></section>
+<div id="desk" hidden>
+<section>
+<form id="filters">
+<select aria-label="Capitol" id="chapter"><option value="0">Toate capitolele</option></select>
+<select id="filter" aria-label="Stare"><option value="">Toate mesajele</option><option value="reports">Raportate</option><option value="hidden">Ascunse</option><option value="pinned">Fixate</option></select>
+<input type="search" id="search" maxlength="40" placeholder="Caută pseudonim" aria-label="Caută pseudonim">
+<button>Actualizează</button>
+</form>
+<p id="hint">Alege un capitol pentru a publica drept Grasa sau pentru a opri comentariile noi.</p>
+<div id="chapterTools" hidden>
+<button id="lock"></button>
+<details><summary>Scrie ca Grasa · AUTOR</summary>
+<form id="post">
+<textarea id="message" rows="4" placeholder="Mesaj public" aria-label="Mesaj public" maxlength="1000" required></textarea>
+<label><input type="checkbox" id="spoiler"> Conține spoilere</label>
+<button class="primary">Publică</button>
+</form></details>
+</div>
+</section>
+<div id="list"></div>
+<footer><button id="prev">Înapoi</button><span id="page"></span><button id="next">Înainte</button></footer>
+</div></main></body></html>

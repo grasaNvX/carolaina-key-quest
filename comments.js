@@ -77,6 +77,11 @@ function mountComments(root,chapter) {
     const get=s=>article.querySelector(s),actions=get('.reactions'),answers=get('.answers');
     get('b').textContent=Array.from(c.nickname)[0].toUpperCase();
     get('strong').textContent=c.nickname;
+    for(const text of [c.official?'AUTOR':'',c.pinned?'FIXAT':'']){
+      if(!text)continue;
+      const tag=document.createElement('span');
+      tag.className='comment-tag';tag.textContent=text;get('time').before(tag);
+    }
     get('time').textContent=new Date(c.created*1000).toLocaleString('ro-RO',{dateStyle:'short',timeStyle:'short'});
     get('p').textContent=c.message;
     if(c.spoiler){
@@ -98,7 +103,7 @@ function mountComments(root,chapter) {
       like.setAttribute('aria-pressed',!!c.liked);
     }
     update();
-    if(!parent)button('Răspunde',()=>{
+    if(!parent&&!form.hidden)button('Răspunde',()=>{
       cancel();reply=c.id;
       button('Răspuns pentru '+c.nickname+' ×',cancel,form).className='cancel-reply';
       form.querySelector('.primary').textContent='Răspunde';
@@ -123,7 +128,8 @@ function mountComments(root,chapter) {
       if(!holder.isConnected)return;
       trigger?.remove();
       find('small').textContent=data.total;
-      if(!parent)status.textContent=data.total?'':'Niciun comentariu încă. Tu ai găsit cheia?';
+      form.hidden=data.locked;
+      if(!parent)status.textContent=data.locked?'Comentariile noi sunt oprite temporar.':data.total?'':'Niciun comentariu încă. Tu ai găsit cheia?';
       for(const row of data.items)holder.append(item(row,parent));
       if(data.more)button('Încarcă mai multe',e=>load(holder,parent,offset+20,e.currentTarget),holder);
     }catch{
@@ -141,6 +147,10 @@ function mountComments(root,chapter) {
   form.onsubmit=e=>{
     e.preventDefault();
     const nickname=form.elements.nickname.value.trim(),message=form.elements.message.value.trim();
+    if(nickname.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'')==='grasa'){
+      status.textContent='Grasa este numele rezervat autorului. Alege alt pseudonim.';
+      form.elements.nickname.focus();return;
+    }
     if(!message||nickname.length<2){status.textContent='Completează pseudonimul și mesajul.';return}
     const parent=reply;
     send({action:'post',nickname,message,parent,spoiler:form.elements.spoiler.checked},form,async()=>{

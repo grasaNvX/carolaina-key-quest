@@ -22,16 +22,16 @@ export async function onRequest({request,env}) {
     if(request.method==='GET'){
       const offset=Number(q.get('offset')||0),parent=Number(q.get('parent')||0);
       if(!valid(offset+1)||!valid(parent+1)) return fail('Pagină invalidă.');
-      const order=parent?'id ASC':q.get('sort')==='top'?'votes DESC,id DESC':'id DESC';
-      const list=stmt(`SELECT id,nickname,message,created,spoiler,author=? AS mine,
+      const order=parent?'id ASC':q.get('sort')==='top'?'pinned DESC,votes DESC,id DESC':'pinned DESC,id DESC';
+      const list=stmt(`SELECT id,nickname,message,created,spoiler,official,pinned,author=? AS mine,
         (SELECT count(*) FROM likes WHERE comment=c.id) AS votes,
         EXISTS(SELECT 1 FROM likes WHERE comment=c.id AND actor=?) AS liked,
         EXISTS(SELECT 1 FROM reports WHERE comment=c.id AND actor=?) AS reported,
         (SELECT count(*) FROM comments WHERE parent=c.id AND hidden=0) AS replies
         FROM comments c WHERE ${visible} AND parent IS ? ORDER BY ${order} LIMIT 21 OFFSET ?`,
         actor,actor,actor,chapter,chapter,parent||null,offset);
-      const [rows,count]=await env.DB.batch([list,stmt('SELECT count(*) AS total FROM comments WHERE '+visible,chapter,chapter)]);
-      return json({items:rows.results.slice(0,20),more:rows.results.length>20,total:count.results[0].total});
+      const [rows,count,lock]=await env.DB.batch([list,stmt('SELECT count(*) AS total FROM comments WHERE '+visible,chapter,chapter),stmt('SELECT chapter FROM locked_chapters WHERE chapter=?',chapter)]);
+      return json({items:rows.results.slice(0,20),more:rows.results.length>20,total:count.results[0].total,locked:!!lock.results.length});
     }
     if(request.method!=='POST') return fail('Metodă invalidă.',405);
     if(request.headers.get('Origin')!==url.origin || !request.headers.get('Content-Type')?.startsWith('application/json')) return fail('Cerere refuzată.',403);
@@ -47,6 +47,9 @@ export async function onRequest({request,env}) {
     const nickname=typeof data.nickname==='string'?data.nickname.trim():'';
     const message=typeof data.message==='string'?data.message.trim():'';
     if(action==='post'){
+      const normalized=nickname.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
+      if(normalized==='grasa')return fail('Grasa este numele rezervat autorului. Alege alt pseudonim.',403);
+      if(await stmt('SELECT 1 FROM locked_chapters WHERE chapter=?',chapter).first())return fail('Comentariile sunt în pauză.',403);
       if(nickname.length<2||nickname.length>24||!message||message.length>1000|| (parent!=null&&!valid(parent))) return fail('Verifică numele și mesajul.');
       if(/https?:|www\.|[\w-]+\.[a-z]{2,}\b|\x00/i.test(nickname+' '+message)) return fail('Linkurile nu sunt permise.');
     } else if(!['like','report'].includes(action)||!valid(id)) return fail('Acțiune invalidă.');
