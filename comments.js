@@ -87,7 +87,10 @@ function mountComments(root,chapter) {
     const like=button('',()=>send({action:'like',id:c.id,liked:!c.liked},article,()=>{
       c.votes+=c.liked?-1:1;c.liked=!c.liked;update();
     }),actions);
-    function update(){like.innerHTML=icon('check')+' Apreciez · '+c.votes;like.setAttribute('aria-pressed',!!c.liked)}
+    like.className='heart';
+    like.setAttribute('aria-label','Apreciez comentariul');
+    like.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21C9 18 2 13.5 2 8a5.5 5.5 0 0 1 10-3.1A5.5 5.5 0 0 1 22 8c0 5.5-7 10-10 13Z"/></svg>';
+    function update(){like.setAttribute('aria-pressed',!!c.liked)}
     update();
     if(!parent)button('Răspunde',()=>{
       cancel();reply=c.id;
