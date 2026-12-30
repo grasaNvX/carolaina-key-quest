@@ -51,6 +51,7 @@ function begin(ch) {
     <a class="all" href="${prefix}index.html#capitole">Toate capitolele</a></div>`;
 
   // Reserve the page geometry before any network request, including mixed formats.
+  if (typeof mountComments === "function") mountComments(end,id);
   const images = Array.from({length:ch.pages},(_,i) => {
     const n = i+1, img = new Image();
     [img.width,img.height] = ch.sizes?.[n] || [ch.width||1024,ch.height||1536];
@@ -132,7 +133,7 @@ function begin(ch) {
       const line = y + (innerHeight-topBar()-controls.offsetHeight)*.28;
       while (page<ch.pages && images[page].offsetTop <= line) page++;
       while (page>1 && current().offsetTop > line) page--;
-      fraction = (y-current().offsetTop)/current().offsetHeight;
+      fraction = Math.min(1,(y-current().offsetTop)/current().offsetHeight);
     }
     if (page===ch.pages && current().getBoundingClientRect().bottom<=innerHeight-controls.offsetHeight+2) completed=true;
     if (page!==old) loadAround();
@@ -176,7 +177,7 @@ function begin(ch) {
   }
   $('#focus').onclick = toggle;
   body.addEventListener('click',e=>{
-    if (e.target.closest('button,a,dialog,select,label,header,nav')) return;
+    if (e.target.closest('#discussion,button,a,dialog,select,label,header,nav')) return;
     if (e.target.matches('img.error')) {
       e.target.src = e.target.src;
       return;
@@ -205,7 +206,7 @@ function begin(ch) {
     };
   }
   document.addEventListener('keydown',e => {
-    if (settings.open || e.altKey || e.ctrlKey || e.metaKey || e.target.matches?.('input,select')) return;
+    if (e.target.closest?.("#discussion") || settings.open || e.altKey || e.ctrlKey || e.metaKey || e.target.matches?.('input,select')) return;
     const shortcuts = {
       ArrowLeft:()=>step(-1), ArrowRight:()=>step(1),
       Home:()=>go(1), End:()=>go(ch.pages), h:toggle, Escape:reveal,
@@ -216,7 +217,7 @@ function begin(ch) {
     if (Object.hasOwn(shortcuts,e.key)) { e.preventDefault(); shortcuts[e.key](); }
   });
   window.addEventListener('touchstart', e=>{
-    touch = single() && e.touches.length===1 && !e.target.closest('button,select,a,dialog') ? e.touches[0] : null;
+    touch = single() && e.touches.length===1 && !e.target.closest('#discussion,button,select,a,dialog') ? e.touches[0] : null;
   },{passive:true});
   window.addEventListener('touchend', e=>{
     if (!touch || e.touches.length || (window.visualViewport?.scale || 1)>1.01) return;

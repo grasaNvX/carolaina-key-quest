@@ -1,0 +1,23 @@
+#discussion{width:min(720px,100%);margin:42px auto 0;background:#141416;color:white;padding:clamp(16px,4vw,32px);border-radius:8px;overflow-wrap:anywhere;scroll-margin-top:90px}
+#discussion h2{font-size:clamp(18px,4vw,25px)}
+#discussion small{font-size:14px;color:#ff6078}
+#discussion form{display:grid;gap:12px;margin:20px 0 10px}
+#discussion :is(textarea,input:not([type=checkbox]),select){position:static;opacity:1;border:1px solid #39393f;background:#09090b;border-radius:6px;padding:12px;width:100%;font:inherit;cursor:text;min-width:0}
+#discussion select{width:auto;font-size:13px;cursor:pointer}
+#discussion textarea{resize:vertical;min-height:110px}
+#discussion label{font-size:14px;display:flex;align-items:center;gap:6px}
+#discussion .btn{min-height:44px}
+#discussion p,.discussion-status{font-size:13px;color:#b8b8c2;line-height:1.55}
+.discussion-status{margin:18px 0}
+#discussion article{border-top:1px solid #333338;padding:18px 0 0;margin-top:12px}
+#discussion article header,.reactions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#discussion article b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#51212b;color:#ffafbb}
+#discussion time{margin-left:auto;font-size:12px;color:#aaaab4}
+#discussion article p{margin:10px 0 0;font-size:16px;color:#eee;white-space:pre-wrap}
+#discussion button:not(.btn){color:#c7c7cf;font-size:13px;font-weight:600;min-height:42px;display:inline-flex;align-items:center;gap:4px}
+#discussion button:is(:hover,[aria-pressed=true]):not(.btn),#discussion .cancel-reply{color:#ff627a}
+#discussion svg{width:15px}
+.answers{padding-left:clamp(10px,4vw,28px);border-left:2px solid #38383d}
+#discussion[aria-busy] button{pointer-events:none;opacity:.65}
+#discussion .cancel-reply{order:-1}
+#discussion .challenge{min-width:0;max-width:100%}

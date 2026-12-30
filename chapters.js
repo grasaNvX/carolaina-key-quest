@@ -127,3 +127,5 @@ const chapters = [
     "legacy": true
   }
 ];
+
+globalThis.fdmChapterIds = chapters.map(ch => ch.id);
