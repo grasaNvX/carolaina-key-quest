@@ -8,7 +8,7 @@ function mountComments(root,chapter) {
     <select aria-label="Ordinea comentariilor"><option value="new">Recente</option><option value="top">Apreciate</option></select></div>
     <form>
       <input name="nickname" placeholder="Pseudonim" aria-label="Pseudonim" required minlength="2" maxlength="24">
-      <textarea name="message" rows="3" placeholder="Ce părere ai despre capitol?" aria-label="Mesaj" maxlength="1000" required></textarea>
+      <textarea name="message" rows="3" placeholder="Ce părere ai despre capitol?" aria-label="Mesaj" maxlength="5000" required></textarea>
       <div class="row"><label><input type="checkbox" name="spoiler"> Conține spoilere</label><button class="btn primary">Publică</button></div>
     </form>
     <div class="discussion-status" role="status"></div><div class="threads"></div>`;

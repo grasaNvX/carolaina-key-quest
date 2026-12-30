@@ -35,7 +35,7 @@ export async function onRequest({request,env}) {
     }
     if(request.method!=='POST') return fail('Metodă invalidă.',405);
     if(request.headers.get('Origin')!==url.origin || !request.headers.get('Content-Type')?.startsWith('application/json')) return fail('Cerere refuzată.',403);
-    if(Number(request.headers.get('Content-Length'))>12000) return fail('Cerere prea mare.',413);
+    if(Number(request.headers.get('Content-Length'))>36000) return fail('Cerere prea mare.',413);
     const data=await request.json().catch(()=>null);
     if(!data) return fail('Date invalide.');
     const {action,id,parent}=data;
@@ -50,7 +50,7 @@ export async function onRequest({request,env}) {
       const normalized=nickname.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
       if(normalized==='grasa')return fail('Grasa este numele rezervat autorului. Alege alt pseudonim.',403);
       if(await stmt('SELECT 1 FROM locked_chapters WHERE chapter=?',chapter).first())return fail('Comentariile sunt în pauză.',403);
-      if(nickname.length<2||nickname.length>24||!message||message.length>1000|| (parent!=null&&!valid(parent))) return fail('Verifică numele și mesajul.');
+      if(nickname.length<2||nickname.length>24||!message||message.length>5000|| (parent!=null&&!valid(parent))) return fail('Verifică numele și mesajul.');
       if(/https?:|www\.|[\w-]+\.[a-z]{2,}\b|\x00/i.test(nickname+' '+message)) return fail('Linkurile nu sunt permise.');
     } else if(!['like','report'].includes(action)||!valid(id)) return fail('Acțiune invalidă.');
     if(!env.COMMENT_SALT||!env.TURNSTILE_SECRET) return fail('Configurare incompletă.',503);

@@ -55,7 +55,7 @@ export async function onRequest({request,env}){
       if(!globalThis.fdmChapterIds.includes(chapter))return json({error:'Alege capitolul.'},400);
       if(action==='publish'){
         const text=typeof data.message==='string'?data.message.trim():'';
-        if(!text||text.length>1000)return json({error:'Scrie între 1 și 1.000 de caractere.'},400);
+        if(!text||text.length>5000)return json({error:'Scrie între 1 și 5.000 de caractere.'},400);
         await stmt("INSERT INTO comments(chapter,nickname,message,author,official,spoiler) VALUES(?,'Grasa',?,'admin',1,?)",chapter,text,data.spoiler?1:0).run();
       }else await stmt(action==='lock'?'INSERT OR IGNORE INTO locked_chapters VALUES(?)':'DELETE FROM locked_chapters WHERE chapter=?',chapter).run();
     }else{
