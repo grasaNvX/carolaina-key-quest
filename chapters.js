@@ -125,6 +125,17 @@ const chapters = [
     "width": 1024,
     "height": 1536,
     "legacy": true
+  },
+  {
+    "id": 7,
+    "title": "All Roads Lead to Craiovita",
+    "date": "2027-01-01",
+    "description": "Alex și Grasa pornesc la drum cu mașina. Matei, Alie și Alin au trei minute până vine autobuzul.",
+    "folder": "images/chapter-7",
+    "pages": 17,
+    "thumb": "assets/thumbs/7.webp",
+    "width": 1024,
+    "height": 1536
   }
 ];
 
