@@ -136,6 +136,17 @@ const chapters = [
     "thumb": "assets/thumbs/7.webp",
     "width": 1024,
     "height": 1536
+  },
+  {
+    "id": 8,
+    "title": "From Ecchi Manga to Explosive Discoveries",
+    "date": "2027-01-01",
+    "description": "Matei își urmează instinctul prin Craiovița Nouă. Între timp, Marius începe să recunoască blocurile.",
+    "folder": "images/chapter-8",
+    "pages": 17,
+    "thumb": "assets/thumbs/8.webp",
+    "width": 1024,
+    "height": 1536
   }
 ];
 
